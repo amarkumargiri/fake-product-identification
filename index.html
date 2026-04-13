@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlockVerify — Product Authentication</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">BC</div>
+  <h1>BLOCKVERIFY</h1>
+  <span class="header-badge" id="chain-status">● CHAIN ACTIVE</span>
+</header>
+
+<div class="main">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total Blocks</div>
+      <div class="stat-value green" id="stat-blocks">1</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Products Registered</div>
+      <div class="stat-value blue" id="stat-products">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Verifications Done</div>
+      <div class="stat-value amber" id="stat-verifications">0</div>
+    </div>
+  </div>
+
+  <!-- REGISTER PRODUCT -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">📦</div>
+      <div>
+        <div class="card-title">Register Product</div>
+        <div class="card-sub">Add genuine product to the blockchain</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Product Name</label>
+      <input type="text" id="prod-name" placeholder="e.g. Nike Air Max 2025" />
+    </div>
+    <div class="form-row">
+      <label>Manufacturer</label>
+      <input type="text" id="prod-brand" placeholder="e.g. Nike Inc." />
+    </div>
+    <div class="form-row">
+      <label>Batch / Serial Info</label>
+      <input type="text" id="prod-serial" placeholder="e.g. BATCH-2025-XZ" />
+    </div>
+
+    <button class="btn btn-green" onclick="registerProduct()">Register &amp; Generate QR Code</button>
+
+    <!-- QR RESULT -->
+    <div id="qr-result-box">
+      <div class="section-label" style="text-align:left; margin-bottom:10px;">Generated QR Code</div>
+      <div id="qrcode-display"></div>
+      <div class="product-id-label">
+        <div style="color:var(--text-muted); font-size:10px; margin-bottom:4px;">UNIQUE PRODUCT ID (stored on blockchain)</div>
+        <div id="generated-id-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERIFY PRODUCT -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">🔍</div>
+      <div>
+        <div class="card-title">Verify Product</div>
+        <div class="card-sub">Check if a product ID exists on the ledger</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Product ID (from QR Code)</label>
+      <input type="text" id="verify-input" placeholder="Paste product ID here..." />
+    </div>
+
+    <button class="btn btn-outline" onclick="verifyProduct()">Verify Authenticity</button>
+
+    <!-- VERIFY RESULT -->
+    <div class="verify-result success" id="verify-success">
+      <div class="verify-status">
+        <div class="status-dot green"></div>
+        <span style="color: var(--green)">GENUINE PRODUCT</span>
+      </div>
+      <div class="verify-detail" id="verify-success-detail"></div>
+    </div>
+
+    <div class="verify-result fail" id="verify-fail">
+      <div class="verify-status">
+        <div class="status-dot red"></div>
+        <span style="color: var(--red)">PRODUCT NOT FOUND</span>
+      </div>
+      <div class="verify-detail">
+        This ID does not exist on the blockchain. This product may be <span style="color:var(--red); font-family: var(--sans); font-size:12px;">counterfeit or unregistered</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- LEDGER -->
+  <div class="card ledger-section">
+    <div class="ledger-header">
+      <div class="card-header" style="margin-bottom:0;">
+        <div class="card-icon amber">⛓</div>
+        <div>
+          <div class="card-title">Blockchain Ledger</div>
+          <div class="card-sub">Immutable record of all registered products</div>
+        </div>
+      </div>
+      <div class="chain-count">Blocks: <span id="ledger-count">1</span></div>
+    </div>
+
+    <div class="ledger-list" id="ledger-list">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
