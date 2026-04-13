@@ -3,18 +3,15 @@
 //  SIMPLE BLOCKCHAIN SIMULATION
 // ============================================================
 
-// A "Block" has: index, timestamp, data, previousHash, hash
 function simpleHash(str) {
-  // A simple deterministic hash function (not cryptographic, just for demo)
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     const char = str.charCodeAt(i);
     hash = ((hash << 5) - hash) + char;
     hash = hash & hash; // Convert to 32-bit integer
   }
-  // Convert to hex-like string
   const hex = Math.abs(hash).toString(16).padStart(8, '0');
-  // Make it look more like a real hash
+
   return (hex + simpleHashExtra(str)).substring(0, 64);
 }
 
@@ -43,9 +40,6 @@ const productRegistry = {};
 
 let verificationCount = 0;
 
-// ============================================================
-//  UNIQUE ID GENERATOR
-// ============================================================
 function generateProductId(name, brand, serial) {
   const rand = Math.random().toString(36).substring(2, 10).toUpperCase();
   const timestamp = Date.now().toString(36).toUpperCase();
@@ -53,9 +47,7 @@ function generateProductId(name, brand, serial) {
   return `BV-${nameCode}-${rand}-${timestamp}`;
 }
 
-// ============================================================
 //  REGISTER PRODUCT
-// ============================================================
 function registerProduct() {
   const name = document.getElementById('prod-name').value.trim();
   const brand = document.getElementById('prod-brand').value.trim();
@@ -66,10 +58,8 @@ function registerProduct() {
     return;
   }
 
-  // Generate unique product ID
   const productId = generateProductId(name, brand, serial);
 
-  // Create product data
   const productData = {
     type: "PRODUCT_REGISTRATION",
     productId,
@@ -79,12 +69,10 @@ function registerProduct() {
     registeredAt: new Date().toLocaleString()
   };
 
-  // Add new block to blockchain
   const previousBlock = blockchain[blockchain.length - 1];
   const newBlock = createBlock(blockchain.length, productData, previousBlock.hash);
   blockchain.push(newBlock);
 
-  // Store in registry for quick lookup
   productRegistry[productId] = newBlock;
 
   // Update stats
@@ -96,7 +84,6 @@ function registerProduct() {
   // Re-render ledger
   renderLedger();
 
-  // Clear form
   document.getElementById('prod-name').value = '';
   document.getElementById('prod-brand').value = '';
   document.getElementById('prod-serial').value = '';
@@ -104,18 +91,14 @@ function registerProduct() {
   showToast('Product registered on blockchain!');
 }
 
-// ============================================================
-//  QR CODE GENERATION
-// ============================================================
 function showQRCode(productId) {
   const box = document.getElementById('qr-result-box');
   const display = document.getElementById('qrcode-display');
   const idText = document.getElementById('generated-id-text');
 
-  // Clear previous QR
+
   display.innerHTML = '';
 
-  // Generate QR using qrcodejs library
   new QRCode(display, {
     text: productId,
     width: 140,
@@ -127,19 +110,15 @@ function showQRCode(productId) {
 
   idText.textContent = productId;
 
-  // Auto-fill the verify input for convenience
   document.getElementById('verify-input').value = productId;
 
-  // Reset verify result boxes
   document.getElementById('verify-success').style.display = 'none';
   document.getElementById('verify-fail').style.display = 'none';
 
   box.style.display = 'block';
 }
 
-// ============================================================
 //  VERIFY PRODUCT
-// ============================================================
 function verifyProduct() {
   const input = document.getElementById('verify-input').value.trim();
 
@@ -177,9 +156,6 @@ function verifyProduct() {
   }
 }
 
-// ============================================================
-//  RENDER LEDGER
-// ============================================================
 function renderLedger() {
   const list = document.getElementById('ledger-list');
   list.innerHTML = '';
@@ -221,7 +197,6 @@ function renderLedger() {
 
     list.appendChild(card);
 
-    // Add chain connector between blocks (not after last)
     if (!isLast) {
       const conn = document.createElement('div');
       conn.className = 'chain-connector';
@@ -231,9 +206,6 @@ function renderLedger() {
   }
 }
 
-// ============================================================
-//  STATS UPDATE
-// ============================================================
 function updateStats() {
   const productCount = blockchain.length - 1; // exclude genesis
   document.getElementById('stat-blocks').textContent = blockchain.length;
@@ -241,9 +213,7 @@ function updateStats() {
   document.getElementById('ledger-count').textContent = blockchain.length;
 }
 
-// ============================================================
-//  TOAST
-// ============================================================
+
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
@@ -251,9 +221,7 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-// ============================================================
-//  INIT
-// ============================================================
+
 renderLedger();
 updateStats();
 
